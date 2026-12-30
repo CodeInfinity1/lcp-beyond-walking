@@ -27,6 +27,7 @@ train masked 0.01 0
 train local 0.15 0
 train none 0 0
 
+rm -f results/results.csv results/responses.csv  # compare.py skips the policies in them
 python -m smoothkick.diagnose $released
 python -m smoothkick.compare runs
 python -m smoothkick.plot results

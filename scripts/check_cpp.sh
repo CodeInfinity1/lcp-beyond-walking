@@ -4,6 +4,7 @@
 #
 #   scripts/check_cpp.sh
 set -euo pipefail
+shopt -s nullglob
 cd "$(dirname "$0")/.."
 kicker=third_party/g1-penalty-kick
 cmake -S cpp -B cpp/build > /dev/null
