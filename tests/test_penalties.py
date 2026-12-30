@@ -1,6 +1,5 @@
 """The penalties are checked against formulas and finite differences, not against themselves."""
 
-import smoothkick  # noqa: F401  (puts g1kick on the path)
 import torch
 from g1kick.networks import ActorCritic
 from torch import nn

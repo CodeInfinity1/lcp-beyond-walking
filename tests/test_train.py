@@ -1,16 +1,17 @@
 import csv
 
-import smoothkick
 import torch
 from g1kick.evaluate import load_policy
 
+import smoothkick
 from smoothkick.train import main
 
 RELEASED = str(smoothkick.KICK_REPO / "models/policy.pt")
 
 
 def run(tmp_path, *extra):
-    main(["--init", RELEASED, "--iterations", "2", "--robots", "16", "--out", str(tmp_path), *extra])
+    main(["--init", RELEASED, "--iterations", "2", "--robots", "16",
+          "--out", str(tmp_path), *extra])
     with open(tmp_path / "log.csv") as f:
         return list(csv.DictReader(f))
 

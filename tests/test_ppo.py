@@ -1,4 +1,3 @@
-import smoothkick  # noqa: F401
 import pytest
 import torch
 from g1kick.networks import ActorCritic

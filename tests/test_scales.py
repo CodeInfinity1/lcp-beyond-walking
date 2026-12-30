@@ -1,4 +1,3 @@
-import smoothkick  # noqa: F401
 import torch
 
 from smoothkick.scales import StepScale
