@@ -51,13 +51,16 @@ def test_without_a_penalty_it_is_the_original_ppo():
         assert torch.equal(a, b)
 
 
-@pytest.mark.parametrize("method", ["lcp", "scaled", "temporal"])
-def test_every_penalty_makes_the_policy_less_sensitive_to_moving_inputs(method):
+@pytest.mark.parametrize("method, weight", [
+    ("lcp", 0.05), ("scaled", 0.05), ("temporal", 0.05),
+    ("local", 0.15),  # a random part of a step has a third of the mean square of the whole step
+])
+def test_every_penalty_makes_the_policy_less_sensitive_to_moving_inputs(method, weight):
     result = {}
     for name in ("none", method):
         net = fresh_net()
         buffer = rollout(net)
-        ppo = SmoothPPO(net, PPOConfig(), name, 0.05)
+        ppo = SmoothPPO(net, PPOConfig(), name, weight)
         torch.manual_seed(5)
         for _ in range(5):
             ppo.update(buffer)
@@ -101,7 +104,7 @@ def test_freeing_inputs_by_hand_needs_a_list():
 def test_unknown_methods_are_refused():
     with pytest.raises(ValueError, match="lcp"):
         SmoothPPO(fresh_net(), PPOConfig(), "magic", 0.1)
-    assert set(METHODS) == {"none", "lcp", "scaled", "masked", "temporal"}
+    assert set(METHODS) == {"none", "lcp", "scaled", "masked", "local", "temporal"}
 
 
 def test_the_penalty_is_reported():

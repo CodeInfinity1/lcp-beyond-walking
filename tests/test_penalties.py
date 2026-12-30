@@ -1,10 +1,11 @@
 """The penalties are checked against formulas and finite differences, not against themselves."""
 
+import pytest
 import torch
 from g1kick.networks import ActorCritic
 from torch import nn
 
-from smoothkick.penalties import lipschitz_penalty, temporal_penalty
+from smoothkick.penalties import lipschitz_penalty, local_penalty, temporal_penalty
 
 
 def linear_policy(num_inputs=5, num_actions=3):
@@ -95,3 +96,24 @@ def test_the_temporal_penalty_skips_steps_into_a_new_penalty():
     later[1] = 100.0  # the robot was put back at the start
     keep = torch.tensor([1.0, 0.0]).double()
     assert temporal_penalty(actor, log_std, now, later, keep) == 0
+
+
+def test_the_local_penalty_moves_every_input_on_its_own():
+    actor, log_std = linear_policy()
+    now = torch.randn(50_000, 5).double()
+    step = torch.tensor([0.0, 0.1, 0.5, 1.0, 2.0]).double()
+    keep = torch.ones(len(now)).double()
+    # With u uniform in -1..1 for every input, E || W (step * u) / std ||^2
+    # = sum_i step_i^2 |W_i / std|^2 / 3. If they moved together, there would be cross terms.
+    sensitivity = (actor.weight.detach() / log_std.exp()[:, None]).square().sum(0)
+    expected = (sensitivity * step.square()).sum().item() / 3
+    penalty = local_penalty(actor, log_std, now, now + step, keep).item()
+    assert penalty == pytest.approx(expected, rel=0.03)
+
+
+def test_the_local_penalty_skips_steps_into_a_new_penalty():
+    actor, log_std = linear_policy()
+    now, later = torch.zeros(2, 5).double(), torch.zeros(2, 5).double()
+    later[1] = 100.0  # the robot was put back at the start
+    keep = torch.tensor([1.0, 0.0]).double()
+    assert local_penalty(actor, log_std, now, later, keep).item() == 0

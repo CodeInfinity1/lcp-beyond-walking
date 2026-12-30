@@ -31,3 +31,14 @@ def temporal_penalty(actor, log_std, now, later, keep):
     """
     change = (actor(later) - actor(now)) / log_std.exp()
     return (keep * change.square().sum(-1)).sum() / keep.sum().clamp(min=1)
+
+
+def local_penalty(actor, log_std, now, later, keep):
+    """The idea of L2C2 (Kobayashi, 2022): move every input by a random part of its own next
+    step, forwards or backwards, and punish the change of the action.
+
+    Simplified: the original measures the change with the Hellinger distance, weakens the
+    penalty for large moves and also smooths the value function.
+    """
+    part = 2 * torch.rand_like(now) - 1
+    return temporal_penalty(actor, log_std, now, now + part * (later - now), keep)

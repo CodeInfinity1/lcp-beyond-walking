@@ -20,6 +20,7 @@ STYLE = {
     "scaled": ("scaled (this project)", BLUE),
     "lcp": ("LCP (the paper)", ORANGE),
     "temporal": ("temporal", AQUA),
+    "local": ("L2C2, simplified", GRAY),
     "masked": ("LCP, inputs freed by hand", GRAY),
     "filter": ("low-pass filter", GRAY),
     "reward": ("reward for small changes", GRAY),

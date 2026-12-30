@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from g1kick.ppo import PPO
 
-from smoothkick.penalties import lipschitz_penalty, temporal_penalty
+from smoothkick.penalties import lipschitz_penalty, local_penalty, temporal_penalty
 from smoothkick.scales import StepScale
 
 METHODS = {
@@ -12,6 +12,7 @@ METHODS = {
     "lcp": "the paper: every input counts the same",
     "scaled": "this project: every input counts as much as it moves",
     "masked": "the paper, but the inputs that tell where to shoot are free, picked by hand",
+    "local": "L2C2, simplified: every input counts as much as it moves right now",
     "temporal": "CAPS and CATS: the change of the action between two decisions",
 }
 
@@ -36,6 +37,8 @@ class SmoothPPO(PPO):
         actor, log_std = self.net.actor, self.net.log_std
         if self.method == "temporal":
             return temporal_penalty(actor, log_std, x, later, keep)
+        if self.method == "local":
+            return local_penalty(actor, log_std, x, later, keep)
         scale = {"scaled": self.scale.value(), "masked": self.mask}.get(self.method)
         return lipschitz_penalty(actor, log_std, x, actions, scale)
 
