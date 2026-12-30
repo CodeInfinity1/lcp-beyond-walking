@@ -122,12 +122,14 @@ def main():
     net = load_policy(args.policy)
     log_std, (x, steps) = net.log_std.detach(), visited_inputs(net)
     punished, moved = shares(net.actor, log_std, x, steps)
-    inputs = [{"inputs": name, "share_of_penalty": punished[a:b].sum().item(),
+    inputs = [{"inputs": name, "typical_step": steps[:, a:b].square().mean().sqrt().item(),
+               "share_of_penalty": punished[a:b].sum().item(),
                "share_of_action_change": moved[a:b].sum().item()}
               for name, (a, b) in INPUT_GROUPS.items()]
     save(inputs, Path(args.out) / "inputs.csv")
     for row in inputs:
-        print(f"{row['inputs']:30s} {row['share_of_penalty']:7.1%} of the penalty"
+        print(f"{row['inputs']:30s} step {row['typical_step']:.2f} of its spread"
+              f" {row['share_of_penalty']:7.1%} of the penalty"
               f" {row['share_of_action_change']:7.1%} of the change")
     rows = agreement(net.actor, log_std, x, steps)
     save(rows, Path(args.out) / "agreement.csv")
