@@ -1,9 +1,11 @@
 import csv
 
+import pytest
 import torch
 from g1kick.evaluate import load_policy
 
 import smoothkick
+from smoothkick import train
 from smoothkick.train import WHERE_TO_SHOOT, main
 
 RELEASED = str(smoothkick.KICK_REPO / "models/policy.pt")
@@ -44,3 +46,21 @@ def test_the_action_change_reward_can_be_set(tmp_path):
 
 def test_the_inputs_freed_by_hand_are_the_ball_position_and_the_aim():
     assert WHERE_TO_SHOOT == [0, 1, 2, 6, 7]  # see PenaltyEnv.observe
+
+
+def test_a_run_that_was_stopped_leaves_a_checkpoint_but_no_policy(tmp_path, monkeypatch):
+    collect, calls = train.collect, []
+
+    def stopped_in_the_second_iteration(*args):
+        calls.append(1)
+        if len(calls) == 2:
+            raise KeyboardInterrupt
+        return collect(*args)
+
+    monkeypatch.setattr(train, "collect", stopped_in_the_second_iteration)
+    with pytest.raises(KeyboardInterrupt):
+        run(tmp_path, "--method", "none", "--weight", "0")
+    assert (tmp_path / "checkpoint.pt").exists() and not (tmp_path / "policy.pt").exists()
+    monkeypatch.setattr(train, "collect", collect)
+    run(tmp_path, "--method", "none", "--weight", "0")
+    assert (tmp_path / "policy.pt").exists() and not (tmp_path / "checkpoint.pt").exists()

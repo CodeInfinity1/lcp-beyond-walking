@@ -67,7 +67,9 @@ def train(task, ppo_config, method, weight, robots, iterations, out, init=None, 
                 print("  ".join(f"{k} {v:.3g}" for k, v in row.items()), flush=True)
                 torch.save({"net": net.state_dict(), "task": asdict(task),
                             "method": {"name": method, "weight": weight, "seed": seed}},
-                           out / "policy.pt")
+                           out / "checkpoint.pt")
+    # Only a finished run has a policy.pt, so that compare.py never picks up half a run.
+    (out / "checkpoint.pt").replace(out / "policy.pt")
     return net
 
 
