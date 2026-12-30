@@ -6,3 +6,5 @@ __pycache__/
 runs/
 cpp/build/
 cpp/models/
+runs_*/
+results_quick/
