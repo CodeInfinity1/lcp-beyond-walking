@@ -42,8 +42,25 @@ def shares(actor, log_std, x, steps):
     return punished / punished.sum(), moved / moved.sum()
 
 
+def responses(net, obs, unit):
+    """How strongly the action reacts to each group of inputs, over the given states.
+
+    obs: inputs before normalisation. unit: the size of the change of each input, in the same
+    units, so that policies with different normalisation can be compared.
+    """
+    def act(one):
+        return net.actor(net.norm(one[None]))[0]
+
+    jacobian = torch.func.vmap(torch.func.jacrev(act))(obs).detach() * unit
+    squares = jacobian.square().sum(1).mean(0)
+    return {name: squares[a:b].sum().sqrt().item() for name, (a, b) in INPUT_GROUPS.items()}
+
+
 def visited_inputs(net, robots=512, count=6000, seed=1):
-    """Normalised inputs from whole penalties, and their change until the next decision."""
+    """Inputs from whole penalties, and their change until the next decision.
+
+    Both are normalised the way the policy does it.
+    """
     env = PenaltyEnv(robots, TaskConfig(), seed=seed, auto_reset=False)
     playing = np.ones(robots, bool)
     obs, inputs, steps = torch.from_numpy(env.observe()), [], []
