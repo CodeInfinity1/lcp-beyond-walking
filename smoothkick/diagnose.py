@@ -42,6 +42,30 @@ def shares(actor, log_std, x, steps):
     return punished / punished.sum(), moved / moved.sum()
 
 
+def agreement(actor, log_std, x, steps):
+    """Do the penalties predict how much the action really changes until the next decision?
+
+    On average over all states, and state by state (rank correlation, 1 is perfect).
+    """
+    def rank(values):
+        return values.argsort().argsort().double()
+
+    noise = log_std.exp()
+    jacobian = torch.func.vmap(torch.func.jacrev(actor))(x).detach() / noise[:, None]
+    with torch.no_grad():
+        change = ((actor(x + steps) - actor(x)) / noise).square().sum(1)
+    typical_step = steps.square().mean(0).sqrt()
+    quantities = {
+        "change of the action": change,
+        "lcp": jacobian.square().sum((1, 2)),
+        "scaled": (jacobian * typical_step).square().sum((1, 2)),
+        "size of the input step": steps.square().sum(1),
+    }
+    return [{"quantity": name, "mean": values.mean().item(),
+             "rank_correlation": torch.corrcoef(torch.stack([rank(values), rank(change)]))[0, 1]
+             .nan_to_num().item()} for name, values in quantities.items()]
+
+
 def responses(net, obs, unit):
     """How strongly the action reacts to each group of inputs, over the given states.
 
@@ -80,25 +104,36 @@ def visited_inputs(net, robots=512, count=6000, seed=1):
     return inputs[pick], steps[pick]
 
 
+def save(rows, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, rows[0])
+        writer.writeheader()
+        writer.writerows([{k: round(v, 4) if isinstance(v, float) else v for k, v in row.items()}
+                          for row in rows])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("policy")
-    parser.add_argument("--out", default="results/inputs.csv")
+    parser.add_argument("--out", default="results")
     args = parser.parse_args()
     net = load_policy(args.policy)
-    punished, moved = shares(net.actor, net.log_std.detach(), *visited_inputs(net))
-    rows = [{"inputs": name, "share_of_penalty": round(punished[a:b].sum().item(), 4),
-             "share_of_action_change": round(moved[a:b].sum().item(), 4)}
-            for name, (a, b) in INPUT_GROUPS.items()]
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w", newline="") as f:
-        writer = csv.DictWriter(f, rows[0])
-        writer.writeheader()
-        writer.writerows(rows)
-    for row in rows:
+    log_std, (x, steps) = net.log_std.detach(), visited_inputs(net)
+    punished, moved = shares(net.actor, log_std, x, steps)
+    inputs = [{"inputs": name, "share_of_penalty": punished[a:b].sum().item(),
+               "share_of_action_change": moved[a:b].sum().item()}
+              for name, (a, b) in INPUT_GROUPS.items()]
+    save(inputs, Path(args.out) / "inputs.csv")
+    for row in inputs:
         print(f"{row['inputs']:30s} {row['share_of_penalty']:7.1%} of the penalty"
               f" {row['share_of_action_change']:7.1%} of the change")
+    rows = agreement(net.actor, log_std, x, steps)
+    save(rows, Path(args.out) / "agreement.csv")
+    for row in rows:
+        print(f"{row['quantity']:30s} mean {row['mean']:7.2f}"
+              f"  rank correlation with the change {row['rank_correlation']:5.2f}")
 
 
 if __name__ == "__main__":
