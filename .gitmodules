@@ -1,0 +1,3 @@
+[submodule "third_party/g1-penalty-kick"]
+	path = third_party/g1-penalty-kick
+	url = https://github.com/CodeInfinity1/g1-penalty-kick

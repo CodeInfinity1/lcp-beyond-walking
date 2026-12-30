@@ -1,0 +1,2 @@
+-r third_party/g1-penalty-kick/requirements.txt
+ruff
