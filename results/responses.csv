@@ -1,0 +1,169 @@
+run,inputs,response
+released,ball position,2.28272
+released,ball velocity,0.4472
+released,aim direction,0.78254
+released,pelvis velocity,0.65675
+released,turning rate,0.44914
+released,gravity,0.49368
+released,joint angles,0.72408
+released,joint speeds,0.73175
+released,walking policy's last action,0.69932
+released,own last action,0.80261
+released,gait phase,0.38026
+released,flags and clock,0.56877
+lcp_0.01_s0,ball position,0.23043
+lcp_0.01_s0,ball velocity,0.08215
+lcp_0.01_s0,aim direction,0.12113
+lcp_0.01_s0,pelvis velocity,0.10483
+lcp_0.01_s0,turning rate,0.0824
+lcp_0.01_s0,gravity,0.1183
+lcp_0.01_s0,joint angles,0.19873
+lcp_0.01_s0,joint speeds,0.1584
+lcp_0.01_s0,walking policy's last action,0.17585
+lcp_0.01_s0,own last action,0.22251
+lcp_0.01_s0,gait phase,0.09194
+lcp_0.01_s0,flags and clock,0.14398
+none_0_s0,ball position,2.66547
+none_0_s0,ball velocity,0.48104
+none_0_s0,aim direction,0.87468
+none_0_s0,pelvis velocity,0.72817
+none_0_s0,turning rate,0.48742
+none_0_s0,gravity,0.51503
+none_0_s0,joint angles,0.8022
+none_0_s0,joint speeds,0.83116
+none_0_s0,walking policy's last action,0.76584
+none_0_s0,own last action,0.81835
+none_0_s0,gait phase,0.39947
+none_0_s0,flags and clock,0.63457
+scaled_0.01_s0,ball position,1.77101
+scaled_0.01_s0,ball velocity,0.20926
+scaled_0.01_s0,aim direction,0.44377
+scaled_0.01_s0,pelvis velocity,0.30423
+scaled_0.01_s0,turning rate,0.09935
+scaled_0.01_s0,gravity,0.3074
+scaled_0.01_s0,joint angles,0.41002
+scaled_0.01_s0,joint speeds,0.16246
+scaled_0.01_s0,walking policy's last action,0.2975
+scaled_0.01_s0,own last action,0.19325
+scaled_0.01_s0,gait phase,0.28135
+scaled_0.01_s0,flags and clock,0.38243
+lcp_0.002_s0,ball position,0.61747
+lcp_0.002_s0,ball velocity,0.17444
+lcp_0.002_s0,aim direction,0.26227
+lcp_0.002_s0,pelvis velocity,0.21629
+lcp_0.002_s0,turning rate,0.19486
+lcp_0.002_s0,gravity,0.22124
+lcp_0.002_s0,joint angles,0.34943
+lcp_0.002_s0,joint speeds,0.33347
+lcp_0.002_s0,walking policy's last action,0.33543
+lcp_0.002_s0,own last action,0.48088
+lcp_0.002_s0,gait phase,0.20084
+lcp_0.002_s0,flags and clock,0.27525
+local_0.15_s0,ball position,1.80154
+local_0.15_s0,ball velocity,0.18614
+local_0.15_s0,aim direction,0.36022
+local_0.15_s0,pelvis velocity,0.24893
+local_0.15_s0,turning rate,0.07073
+local_0.15_s0,gravity,0.29599
+local_0.15_s0,joint angles,0.33475
+local_0.15_s0,joint speeds,0.11352
+local_0.15_s0,walking policy's last action,0.2382
+local_0.15_s0,own last action,0.12467
+local_0.15_s0,gait phase,0.22258
+local_0.15_s0,flags and clock,0.32231
+masked_0.01_s0,ball position,1.82165
+masked_0.01_s0,ball velocity,0.09762
+masked_0.01_s0,aim direction,0.40181
+masked_0.01_s0,pelvis velocity,0.12959
+masked_0.01_s0,turning rate,0.10742
+masked_0.01_s0,gravity,0.11844
+masked_0.01_s0,joint angles,0.21206
+masked_0.01_s0,joint speeds,0.18964
+masked_0.01_s0,walking policy's last action,0.21075
+masked_0.01_s0,own last action,0.22096
+masked_0.01_s0,gait phase,0.10367
+masked_0.01_s0,flags and clock,0.14981
+scaled_0.03_s0,ball position,1.33135
+scaled_0.03_s0,ball velocity,0.15235
+scaled_0.03_s0,aim direction,0.30292
+scaled_0.03_s0,pelvis velocity,0.1542
+scaled_0.03_s0,turning rate,0.05294
+scaled_0.03_s0,gravity,0.2455
+scaled_0.03_s0,joint angles,0.2748
+scaled_0.03_s0,joint speeds,0.08023
+scaled_0.03_s0,walking policy's last action,0.16978
+scaled_0.03_s0,own last action,0.09396
+scaled_0.03_s0,gait phase,0.19599
+scaled_0.03_s0,flags and clock,0.27322
+temporal_0.05_s0,ball position,1.99126
+temporal_0.05_s0,ball velocity,0.27081
+temporal_0.05_s0,aim direction,0.47337
+temporal_0.05_s0,pelvis velocity,0.35646
+temporal_0.05_s0,turning rate,0.14289
+temporal_0.05_s0,gravity,0.30196
+temporal_0.05_s0,joint angles,0.36134
+temporal_0.05_s0,joint speeds,0.22515
+temporal_0.05_s0,walking policy's last action,0.2757
+temporal_0.05_s0,own last action,0.18245
+temporal_0.05_s0,gait phase,0.23639
+temporal_0.05_s0,flags and clock,0.34024
+lcp_0.002_s1,ball position,0.61008
+lcp_0.002_s1,ball velocity,0.17354
+lcp_0.002_s1,aim direction,0.27229
+lcp_0.002_s1,pelvis velocity,0.2219
+lcp_0.002_s1,turning rate,0.19463
+lcp_0.002_s1,gravity,0.20322
+lcp_0.002_s1,joint angles,0.35434
+lcp_0.002_s1,joint speeds,0.34482
+lcp_0.002_s1,walking policy's last action,0.3478
+lcp_0.002_s1,own last action,0.48191
+lcp_0.002_s1,gait phase,0.19137
+lcp_0.002_s1,flags and clock,0.28079
+lcp_0.005_s0,ball position,0.35204
+lcp_0.005_s0,ball velocity,0.118
+lcp_0.005_s0,aim direction,0.16437
+lcp_0.005_s0,pelvis velocity,0.14146
+lcp_0.005_s0,turning rate,0.11657
+lcp_0.005_s0,gravity,0.15069
+lcp_0.005_s0,joint angles,0.25667
+lcp_0.005_s0,joint speeds,0.2334
+lcp_0.005_s0,walking policy's last action,0.24529
+lcp_0.005_s0,own last action,0.33102
+lcp_0.005_s0,gait phase,0.12829
+lcp_0.005_s0,flags and clock,0.19019
+scaled_0.01_s1,ball position,1.80025
+scaled_0.01_s1,ball velocity,0.21071
+scaled_0.01_s1,aim direction,0.45179
+scaled_0.01_s1,pelvis velocity,0.30741
+scaled_0.01_s1,turning rate,0.10146
+scaled_0.01_s1,gravity,0.28473
+scaled_0.01_s1,joint angles,0.39264
+scaled_0.01_s1,joint speeds,0.15606
+scaled_0.01_s1,walking policy's last action,0.29423
+scaled_0.01_s1,own last action,0.19284
+scaled_0.01_s1,gait phase,0.25564
+scaled_0.01_s1,flags and clock,0.37298
+scaled_0.03_s1,ball position,1.33254
+scaled_0.03_s1,ball velocity,0.1357
+scaled_0.03_s1,aim direction,0.30605
+scaled_0.03_s1,pelvis velocity,0.15884
+scaled_0.03_s1,turning rate,0.05346
+scaled_0.03_s1,gravity,0.2452
+scaled_0.03_s1,joint angles,0.27128
+scaled_0.03_s1,joint speeds,0.08173
+scaled_0.03_s1,walking policy's last action,0.16551
+scaled_0.03_s1,own last action,0.0935
+scaled_0.03_s1,gait phase,0.18401
+scaled_0.03_s1,flags and clock,0.26118
+temporal_0.05_s1,ball position,1.88373
+temporal_0.05_s1,ball velocity,0.24877
+temporal_0.05_s1,aim direction,0.46138
+temporal_0.05_s1,pelvis velocity,0.34121
+temporal_0.05_s1,turning rate,0.1423
+temporal_0.05_s1,gravity,0.32176
+temporal_0.05_s1,joint angles,0.36091
+temporal_0.05_s1,joint speeds,0.22122
+temporal_0.05_s1,walking policy's last action,0.26391
+temporal_0.05_s1,own last action,0.17558
+temporal_0.05_s1,gait phase,0.21592
+temporal_0.05_s1,flags and clock,0.35999

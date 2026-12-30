@@ -1,0 +1,13 @@
+inputs,typical_step,share_of_penalty,share_of_action_change
+ball position,0.1143,0.5279,0.0104
+ball velocity,0.5315,0.0219,0.0695
+aim direction,0.0812,0.0676,0.0139
+pelvis velocity,0.312,0.0465,0.0298
+turning rate,0.6627,0.0223,0.1264
+gravity,0.1728,0.0257,0.0094
+joint angles,0.2768,0.0579,0.0651
+joint speeds,0.6706,0.059,0.3535
+walking policy's last action,0.4325,0.0526,0.1532
+own last action,0.3651,0.0669,0.1429
+gait phase,0.1547,0.0159,0.0069
+flags and clock,0.134,0.0357,0.0191
