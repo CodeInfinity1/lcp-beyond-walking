@@ -4,7 +4,7 @@ import torch
 from g1kick.evaluate import load_policy
 
 import smoothkick
-from smoothkick.train import main
+from smoothkick.train import WHERE_TO_SHOOT, main
 
 RELEASED = str(smoothkick.KICK_REPO / "models/policy.pt")
 
@@ -40,3 +40,7 @@ def test_the_action_change_reward_can_be_set(tmp_path):
     run(tmp_path, "--method", "none", "--weight", "0", "--set", "jerk=-0.05")
     saved = torch.load(tmp_path / "policy.pt", weights_only=True)
     assert saved["task"]["jerk"] == -0.05
+
+
+def test_the_inputs_freed_by_hand_are_the_ball_position_and_the_aim():
+    assert WHERE_TO_SHOOT == [0, 1, 2, 6, 7]  # see PenaltyEnv.observe

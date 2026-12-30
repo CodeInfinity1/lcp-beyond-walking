@@ -80,10 +80,28 @@ def test_only_the_papers_penalty_punishes_an_input_that_stands_still():
     assert still["scaled"] > 1.5 * still["lcp"]
 
 
+def test_inputs_can_be_freed_by_hand():
+    still = {}
+    for name in ("lcp", "masked"):
+        net = fresh_net()
+        buffer = rollout(net)
+        ppo = SmoothPPO(net, PPOConfig(), name, 0.2, free=[0])
+        torch.manual_seed(5)
+        for _ in range(20):
+            ppo.update(buffer)
+        still[name] = sensitivity(net, buffer)[0].item()
+    assert still["masked"] > 1.5 * still["lcp"]
+
+
+def test_freeing_inputs_by_hand_needs_a_list():
+    with pytest.raises(ValueError, match="free"):
+        SmoothPPO(fresh_net(), PPOConfig(), "masked", 0.1)
+
+
 def test_unknown_methods_are_refused():
     with pytest.raises(ValueError, match="lcp"):
         SmoothPPO(fresh_net(), PPOConfig(), "magic", 0.1)
-    assert set(METHODS) == {"none", "lcp", "scaled", "temporal"}
+    assert set(METHODS) == {"none", "lcp", "scaled", "masked", "temporal"}
 
 
 def test_the_penalty_is_reported():

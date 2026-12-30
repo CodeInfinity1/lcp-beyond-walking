@@ -11,6 +11,7 @@ METHODS = {
     "none": "no penalty",
     "lcp": "the paper: every input counts the same",
     "scaled": "this project: every input counts as much as it moves",
+    "masked": "the paper, but the inputs that tell where to shoot are free, picked by hand",
     "temporal": "CAPS and CATS: the change of the action between two decisions",
 }
 
@@ -18,18 +19,24 @@ METHODS = {
 class SmoothPPO(PPO):
     """Same as g1kick's PPO when the method is "none". A test checks that."""
 
-    def __init__(self, net, config, method, weight):
+    def __init__(self, net, config, method, weight, free=()):
+        """free: the inputs that the method "masked" does not punish."""
         super().__init__(net, config)
         if method not in METHODS:
             raise ValueError(f"unknown method {method!r}, choose from {', '.join(METHODS)}")
+        if method == "masked" and not len(free):
+            raise ValueError("masked needs a list of free inputs")
         self.method, self.weight = method, weight
         self.scale = StepScale(len(net.norm.mean))
+        mask = torch.ones(len(net.norm.mean))
+        mask[list(free)] = 0
+        self.mask = mask / mask.square().mean().sqrt()  # as strong in total as the others
 
     def _penalty(self, x, actions, later, keep):
         actor, log_std = self.net.actor, self.net.log_std
         if self.method == "temporal":
             return temporal_penalty(actor, log_std, x, later, keep)
-        scale = self.scale.value() if self.method == "scaled" else None
+        scale = {"scaled": self.scale.value(), "masked": self.mask}.get(self.method)
         return lipschitz_penalty(actor, log_std, x, actions, scale)
 
     def update(self, buffer):

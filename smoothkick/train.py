@@ -22,7 +22,12 @@ from g1kick.ppo import Buffer, PPOConfig
 from g1kick.train import collect
 
 from smoothkick import KICK_REPO
+from smoothkick.diagnose import INPUT_GROUPS
 from smoothkick.ppo import METHODS, SmoothPPO
+
+# What the method "masked" leaves out of the paper's penalty.
+WHERE_TO_SHOOT = [i for name in ("ball position", "aim direction")
+                  for i in range(*INPUT_GROUPS[name])]
 
 
 def train(task, ppo_config, method, weight, robots, iterations, out, init=None, seed=0, noise=0.3):
@@ -35,7 +40,7 @@ def train(task, ppo_config, method, weight, robots, iterations, out, init=None, 
         net.load_state_dict(torch.load(init, weights_only=True)["net"])
         with torch.no_grad():
             net.log_std.clamp_(min=float(np.log(noise)))
-    ppo = SmoothPPO(net, ppo_config, method, weight)
+    ppo = SmoothPPO(net, ppo_config, method, weight, free=WHERE_TO_SHOOT)
     buffer = Buffer(ppo_config.steps_per_update, robots, NUM_OBS, NUM_ACTIONS)
     obs = torch.from_numpy(env.observe())
     if not init:
