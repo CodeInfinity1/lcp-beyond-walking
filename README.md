@@ -37,7 +37,7 @@ python -m smoothkick.train --method scaled --weight 0.01 --iterations 100 \
 python -m smoothkick.evaluate runs/scaled/policy.pt
 ```
 
-`scripts/fine_tune.sh` repeats every number and figure here in about two hours on two cores. `scripts/from_scratch.sh 0 1 2` runs the paper's own protocol, training from nothing with three random seeds. That takes about 16 hours and has not been run yet.
+`scripts/fine_tune.sh` repeats the whole experiment behind this page in about two hours on two cores. On another machine the numbers come out a little different. `scripts/from_scratch.sh 0 1 2` runs the paper's own protocol, training from nothing with three random seeds. That takes about 16 hours and has not been run yet.
 
 `scripts/check_cpp.sh` repeats the aim test of every policy in C++, with its own physics loop, network code and jitter formula, as a check on the Python numbers. It needs CMake and a C++17 compiler.
 
