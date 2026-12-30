@@ -58,8 +58,8 @@ def aim_test(net, shots=1000, seed=0, blur=0.0):
     env.sim.step = recorded_move
     playing = np.ones(shots, bool)
     crossed, fell = np.full(shots, np.nan), np.zeros(shots, bool)
-    top_speed = np.zeros(shots)
-    for _ in range(env.max_steps):
+    top_speed, kicked_at = np.zeros(shots), np.full(shots, np.nan)
+    for step in range(env.max_steps):
         with torch.no_grad():
             action = net.act(torch.from_numpy(env.observe())).numpy()
         active.append(playing & (env.since_kick <= HAND_BACK))
@@ -72,6 +72,8 @@ def aim_test(net, shots=1000, seed=0, blur=0.0):
         at_line = env.sim.ball_pos[:, 0] >= task.goal_distance
         crossed = np.where(playing & at_line, env.sim.ball_pos[:, 1], crossed)
         fell |= playing & info["fallen"]
+        first_touch = env.kicked & np.isnan(kicked_at)
+        kicked_at = np.where(first_touch, (step + 1) * CONTROL_STEP, kicked_at)
         top_speed = np.where(playing, np.maximum(top_speed, info["ball_speed"]), top_speed)
         playing &= ~done
         if not playing.any():
@@ -85,6 +87,7 @@ def aim_test(net, shots=1000, seed=0, blur=0.0):
         "aim_error": float(np.nanmedian(error)),  # metres
         "within_half_metre": float((error < 0.5).mean()),
         "ball_speed": float(np.median(top_speed)),
+        "seconds_to_kick": float(np.nanmedian(kicked_at)),
         "fell": float(fell.mean()),
         # what the learned policy adds to the joints, and the sum with the walking policy
         "action_jitter": jitter(np.array(offsets), active, CONTROL_STEP),  # rad/s^3

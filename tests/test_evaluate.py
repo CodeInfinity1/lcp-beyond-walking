@@ -31,6 +31,11 @@ def test_smoothness_is_reported_with_the_shots(result):
     assert 0.5 < result["largest_step"] < 3  # radians
 
 
+def test_the_time_to_the_kick_fits_the_distance_and_the_speed_of_a_walk(result):
+    # 2.25 m back and 1.25 m to the side on average, at about 1 m/s
+    assert 2 < result["seconds_to_kick"] < 4.5
+
+
 def test_the_same_seed_gives_the_same_result(net, result):
     assert aim_test(net, shots=128, seed=0) == result
 
