@@ -33,5 +33,6 @@ for seed in "${@:-0}"; do
     train scaled 0.01 "$seed"
     train scaled 0.03 "$seed"
     train temporal 0.05 "$seed"
+    train local 0.15 "$seed"
 done
 python -m smoothkick.compare $runs --out results_${runs#runs_} --shots $shots

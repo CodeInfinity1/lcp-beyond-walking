@@ -15,13 +15,19 @@ train() {  # method, weight, seed
         --init $released --iterations 100
 }
 
-train none 0 0
-for weight in 0.0005 0.002 0.01; do train lcp $weight 0; done
-for weight in 0.01 0.03; do train scaled $weight 0; done
-train temporal 0.05 0
+for seed in 0 1; do
+    train lcp 0.002 $seed
+    train scaled 0.01 $seed
+    train scaled 0.03 $seed
+    train temporal 0.05 $seed
+done
+train lcp 0.005 0
+train lcp 0.01 0
 train masked 0.01 0
-for method in "lcp 0.002" "scaled 0.01" "temporal 0.05"; do train $method 1; done
+train local 0.15 0
+train none 0 0
 
 python -m smoothkick.diagnose $released
 python -m smoothkick.compare runs
 python -m smoothkick.plot results
+scripts/check_cpp.sh
